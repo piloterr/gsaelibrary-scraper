@@ -174,7 +174,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `address` | string |  |
 | `sam_uei` | string |  |
 | `website` | string |  |
-| `terms_url` | object |  |
+| `terms_url` | null |  |
 | `categories[]` | object[] |  |
 | `categories[].sin` | string |  |
 | `categories[].name` | string |  |
@@ -305,17 +305,17 @@ Example response from the API reference, abridged — real values depend on the 
 | Field | Type | Description |
 |---|---|---|
 | `results[]` | object[] |  |
-| `results[].sin` | object |  |
+| `results[].sin` | null |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].category` | string |  |
-| `results[].description` | object |  |
+| `results[].description` | null |  |
 | `results[].result_type` | string |  |
 | `results[].schedule_name` | string |  |
 | `results[].contract_number` | string |  |
 | `results[].schedule_number` | string |  |
 | `pagination` | object |  |
-| `pagination.next` | object |  |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
