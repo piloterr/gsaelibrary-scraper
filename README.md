@@ -15,8 +15,8 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [GSA eLibrary Contract API](#gsa-elibrary-contract-api) | `/v2/gsaelibrary/contract` | 1 | Read one GSA eLibrary contractor record from the contract URL returned by search. |
-| [GSA eLibrary Search API](#gsa-elibrary-search-api) | `/v2/gsaelibrary/search` | 1 | Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL. |
+| [GSA eLibrary Contract API](#gsa-elibrary-contract-api) | `/v2/gsaelibrary/contract` | 100 | Read one GSA eLibrary contractor record from the contract URL returned by search. |
+| [GSA eLibrary Search API](#gsa-elibrary-search-api) | `/v2/gsaelibrary/search` | 100 | Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one GSA eLibrary contractor record from the contract URL returned by search.
 
-`GET | POST https://api.piloterr.com/v2/gsaelibrary/contract` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/gsaelibrary/contract` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -192,7 +192,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL.
 
-`GET | POST https://api.piloterr.com/v2/gsaelibrary/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/gsaelibrary/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -363,7 +363,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/gsaelibrary/contract` **1**, `/v2/gsaelibrary/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/gsaelibrary/contract` **100**, `/v2/gsaelibrary/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the GSA eLibrary API return?
 
