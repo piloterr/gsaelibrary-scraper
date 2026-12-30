@@ -14,7 +14,7 @@ public class ContractExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES");
+        String query = "query=" + enc("https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuery=YES");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/gsaelibrary/contract?" + query))

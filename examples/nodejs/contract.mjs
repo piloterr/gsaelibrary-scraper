@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node contract.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES",
+  "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuery=YES",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/gsaelibrary/contract?${params}`, {

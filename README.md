@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="GSA eLibrary Scraper API by Piloterr – scrape GSA eLibrary data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=gsaelibrary-scraper"><img src="images/banner.png" alt="GSA eLibrary Scraper API by Piloterr – scrape GSA eLibrary data as JSON" width="100%"></a>
 </p>
 
 # GSA eLibrary Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr GSA eLibrary Scraper API** lets you extract public data from GSA eLibrary as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **GSA eLibrary Contract API** — Read one GSA eLibrary contractor record from the contract URL returned by search.
-- **GSA eLibrary Search API** — Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL.
+- **GSA eLibrary Contract API** — Get a GSA eLibrary contractor record from its URL: contract number, address, contacts, SAM UEI, schedule, SINs and option period end date.
+- **GSA eLibrary Search API** — Search GSA eLibrary, the US government catalog of federal contract vehicles, by keyword and get schedules, SINs and contractors with their links.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [GSA eLibrary Contract API](#gsa-elibrary-contract-api) | `/v2/gsaelibrary/contract` | 100 | Read one GSA eLibrary contractor record from the contract URL returned by search. |
-| [GSA eLibrary Search API](#gsa-elibrary-search-api) | `/v2/gsaelibrary/search` | 100 | Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL. |
+| [GSA eLibrary Contract API](#gsa-elibrary-contract-api) | `/v2/gsaelibrary/contract` | 100 | Get a GSA eLibrary contractor record from its URL |
+| [GSA eLibrary Search API](#gsa-elibrary-search-api) | `/v2/gsaelibrary/search` | 100 | Search GSA eLibrary, the US government catalog of federal contract vehicles, by keyword and get schedules, SINs and contractors with their links. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## GSA eLibrary Contract API
 
-Read one GSA eLibrary contractor record from the contract URL returned by search.
+Get a GSA eLibrary contractor record from its URL: contract number, address, contacts, SAM UEI, schedule, SINs and option period end date.
 
 `GET | POST https://api.piloterr.com/v2/gsaelibrary/contract` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one GSA eLibrary contractor record from the contract URL returned by search
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. The contractorInfo.do URL from a search contract row. A contract number is also accepted, but GS-07F-0239T alone currently returns 404 because GSA needs the contractor name that search includes in the URL. |
+| `query` | string | ✅ | The contractorInfo.do URL from a GSA eLibrary Search contract row. A bare contract number is accepted but can return 404, because GSA usually also needs the contractor name. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/gsaelibrary/contract",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES",
+        "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuery=YES",
     },
     timeout=120,
 )
@@ -106,7 +106,7 @@ type GsaElibraryContract = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES",
+  "query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuery=YES",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/gsaelibrary/contract?${params}`, {
@@ -127,7 +127,7 @@ POST https://api.piloterr.com/v2/gsaelibrary/contract
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES"}
+{"query": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuery=YES"}
 ```
 </details>
 
@@ -137,29 +137,33 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES",
+  "url": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-00F-029DA&contractorName=DELOITTE+%26+TOUCHE+LLP&executeQuer…",
   "epls": "Contractor not found on the Excluded Parties List System",
   "email": "example",
   "phone": "example",
-  "address": "173 AMBOY RD, MORGANVILLE, NJ 07751-1003",
-  "sam_uei": "TL26M1812HG4",
-  "website": "http://usradar.com",
+  "address": "1919 N LYNN ST, ARLINGTON, VA 22209-1742",
+  "sam_uei": "F9KSDU7L9VP6",
+  "website": "http://www.deloitte.com",
   "terms_url": null,
   "categories": [
     {
-      "sin": "334515",
-      "name": "Diagnostic, Measuring and Testing Equipment"
+      "sin": "518210C",
+      "name": "Cloud Computing and Cloud Related IT Professional Services"
+    },
+    {
+      "sin": "541211",
+      "name": "Auditing Services"
     }
   ],
   "schedule_name": "Multiple Award Schedule",
-  "socio_economic": "Small Business",
-  "contract_number": "GS-07F-0239T",
-  "contractor_name": "US RADAR INC",
+  "socio_economic": "Other Than Small Business",
+  "contract_number": "GS-00F-029DA",
+  "contractor_name": "DELOITTE & TOUCHE LLP",
   "schedule_number": "MAS",
-  "government_poc_name": "Brian Buffett",
-  "government_poc_email": "brian.buffett@gsa.gov",
-  "government_poc_phone": "470-496-9410",
-  "current_option_period_end_date": "Feb 14, 2027"
+  "government_poc_name": "Min Kim",
+  "government_poc_email": "min.kim@gsa.gov",
+  "government_poc_phone": "253-931-7305",
+  "current_option_period_end_date": "Dec 3, 2030"
 }
 ```
 
@@ -167,30 +171,30 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `epls` | string |  |
-| `email` | string |  |
-| `phone` | string |  |
-| `address` | string |  |
-| `sam_uei` | string |  |
-| `website` | string |  |
-| `terms_url` | null |  |
-| `categories[]` | object[] |  |
+| `url` | string | URL of the contractor page that was read. |
+| `epls` | string | Result of the check against the Excluded Parties List System. |
+| `email` | string | Contract email address of the company. |
+| `phone` | string | Contract phone number, as written on the page. |
+| `address` | string | Postal address of the company. |
+| `sam_uei` | string | Unique Entity ID registered in SAM.gov. |
+| `website` | string | Company website. |
+| `terms_url` | null | Link to the contract terms when the page opens one, otherwise null. |
+| `categories[]` | object[] | Awarded Special Item Numbers, each with sin and name. |
 | `categories[].sin` | string |  |
 | `categories[].name` | string |  |
-| `schedule_name` | string |  |
-| `socio_economic` | string |  |
-| `contract_number` | string |  |
-| `contractor_name` | string |  |
-| `schedule_number` | string |  |
-| `government_poc_name` | string |  |
-| `government_poc_email` | string |  |
-| `government_poc_phone` | string |  |
-| `current_option_period_end_date` | string |  |
+| `schedule_name` | string | Name of the contract vehicle. |
+| `socio_economic` | string | Business size and socio-economic categories, such as Small Business. |
+| `contract_number` | string | Contract number; all of the company's numbers, separated by spaces, when it holds several. |
+| `contractor_name` | string | Legal name of the company. |
+| `schedule_number` | string | Code of the contract vehicle, such as MAS. |
+| `government_poc_name` | string | Name of the GSA contracting contact. |
+| `government_poc_email` | string | Email address of the GSA contact. |
+| `government_poc_phone` | string | Phone number of the GSA contact. |
+| `current_option_period_end_date` | string | End date of the current contract option period, such as Dec 3, 2030. |
 
 ## GSA eLibrary Search API
 
-Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full search URL.
+Search GSA eLibrary, the US government catalog of federal contract vehicles, by keyword and get schedules, SINs and contractors with their links.
 
 `GET | POST https://api.piloterr.com/v2/gsaelibrary/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -198,7 +202,7 @@ Search GSA eLibrary for schedule, SIN, and contract rows by keyword or by a full
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. A keyword, or a full search URL on gsaelibrary.gsa.gov. The URL must contain searchResults.do or searchText=. |
+| `query` | string | ✅ | A keyword, or a full search URL on gsaelibrary.gsa.gov that contains searchResults.do or searchText=. |
 
 ### Python example
 
@@ -229,11 +233,11 @@ type GsaElibrarySearch = {
     sin?: unknown;
     url?: string;
     name?: string;
-    category?: string;
-    description?: unknown;
+    category?: unknown;
+    description?: string;
     result_type?: string;
     schedule_name?: string;
-    contract_number?: string;
+    contract_number?: unknown;
     schedule_number?: string;
   }[];
   pagination?: {
@@ -280,6 +284,17 @@ Example response from the API reference, abridged — real values depend on the 
   "results": [
     {
       "sin": null,
+      "url": "https://www.gsaelibrary.gsa.gov/ElibMain/scheduleSummary.do?scheduleNumber=MAS",
+      "name": "Multiple Award Schedule",
+      "category": null,
+      "description": "Available offerings include commercial goods and services organized by 12 Large Categories, corresponding Subcategories, and SINs.",
+      "result_type": "schedule",
+      "schedule_name": "Multiple Award Schedule",
+      "contract_number": null,
+      "schedule_number": "MAS"
+    },
+    {
+      "sin": null,
       "url": "https://www.gsaelibrary.gsa.gov/ElibMain/contractorInfo.do?contractNumber=GS-07F-0239T&contractorName=US+RADAR+INC&executeQuery=YES",
       "name": "US RADAR INC",
       "category": "Contractors",
@@ -304,17 +319,17 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | One entry per row: result_type (schedule, sin or contract), name, url, contract_number, schedule_number, schedule_name, sin, category and description. |
 | `results[].sin` | null |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
-| `results[].category` | string |  |
-| `results[].description` | null |  |
+| `results[].category` | null |  |
+| `results[].description` | string |  |
 | `results[].result_type` | string |  |
 | `results[].schedule_name` | string |  |
-| `results[].contract_number` | string |  |
+| `results[].contract_number` | null |  |
 | `results[].schedule_number` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. All results are on one page. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -348,7 +363,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — GSA eLibrary plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — GSA eLibrary plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -364,7 +379,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/gsaelibrary/contract` **100**, `/v2/gsaelibrary/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/gsaelibrary/contract` **100**, `/v2/gsaelibrary/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper) for plans.
 
 ### What data does the GSA eLibrary API return?
 
@@ -403,20 +418,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=gsaelibrary-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=gsaelibrary-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=gsaelibrary-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>GSA eLibrary is a trademark of its respective owner. This repository is not affiliated with or endorsed by GSA eLibrary. Examples are released under the MIT license.</sub>
